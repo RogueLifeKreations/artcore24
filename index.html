@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Creative Year</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="My Year"><meta name="theme-color" content="#8b6fb8">
+<style>
+:root{--bg:#fbf6f0;--card:#fff;--ink:#3b3340;--mut:#8a7f8f;--acc:#8b6fb8;--acc2:#e9dff7;--ok:#5fa37a;--line:#eadfd3;--warm:#f6d9c4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,Segoe UI,sans-serif;padding-bottom:90px}
+header{padding:18px 16px 6px;max-width:760px;margin:auto}
+h1{margin:0;font-size:24px}h2{font-size:18px;margin:22px 0 8px}h3{margin:0 0 6px;font-size:16px}
+.sub{color:var(--mut);font-size:14px}
+main{max-width:760px;margin:auto;padding:0 16px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 2px;z-index:5}
+nav button{background:none;border:0;font-size:11px;color:var(--mut);padding:6px 4px;flex:1;min-height:48px}
+nav button b{display:block;font-size:20px;font-weight:400}
+nav button.on{color:var(--acc);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card.click{cursor:pointer}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sp{flex:1}
+button.b,.b{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:10px 14px;font-size:15px;min-height:42px;cursor:pointer}
+button.b.alt{background:var(--acc2);color:var(--acc)}
+button.b.warm{background:var(--warm);color:#7a4a2a}
+button.b.sm{padding:6px 10px;min-height:34px;font-size:13px}
+button.x{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer}
+input[type=text],input:not([type]),select,textarea{width:100%;font:inherit;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:80px}
+label.f{display:block;font-size:13px;color:var(--mut);margin:10px 0 3px}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc);flex:none}
+.bar{height:10px;background:var(--acc2);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#b79ae0,#8b6fb8);border-radius:8px;transition:width .4s}
+.tag{display:inline-block;font-size:12px;background:var(--acc2);color:var(--acc);border-radius:20px;padding:2px 9px;margin-right:4px}
+.tag.w{background:var(--warm);color:#7a4a2a}.tag.g{background:#dcf0e4;color:#2f7a4f}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:7px 11px;font-size:14px;cursor:pointer;min-height:36px}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.chip.past{background:var(--acc2);color:var(--acc)}
+.big{background:linear-gradient(135deg,#efe5fb,#fde6d6);border-radius:18px;padding:16px;margin:12px 0}
+.dots{display:flex;gap:5px;flex-wrap:wrap}.dots i{width:18px;height:18px;border-radius:50%;background:#eee6dc}.dots i.on{background:var(--ok)}.dots i.now{outline:2px solid var(--acc)}
+.mut{color:var(--mut);font-size:13px}
+.item{display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px dashed var(--line)}
+.item input[type=text]{border:0;padding:4px}
+.done-t{text-decoration:line-through;color:var(--mut)}
+img.ph{width:100%;max-height:260px;object-fit:cover;border-radius:12px;margin-top:8px}
+img.th{width:100%;height:120px;object-fit:cover;border-radius:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:99;animation:fall 2.6s linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+#print{display:none}
+@media print{
+ body{background:#fff;padding:0}#app,nav,header{display:none!important}#print{display:block}
+ @page{size:letter;margin:.5in}
+}
+.ps{font:13px/1.35 system-ui,sans-serif;color:#000}
+.ps h1{font-size:24px;margin:0}.ps .meta{border-bottom:2px solid #000;padding-bottom:6px;margin-bottom:10px}
+.ps h4{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;border-bottom:1px solid #999}
+.ps .ln{border-bottom:1px solid #999;height:22px}
+.ps .bx{display:inline-block;width:13px;height:13px;border:1.5px solid #000;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.ps .cols{display:flex;gap:18px}.ps .cols>div{flex:1}
+.ps .st{display:flex;gap:6px;flex-wrap:wrap}.ps .st span{border:1px solid #000;border-radius:14px;padding:2px 9px}
+.ps .rc{display:grid;grid-template-columns:repeat(12,1fr);gap:3px}.ps .rc span{border:1px solid #777;height:22px;font-size:9px;padding:1px 2px}
+</style></head><body>
+<header><h1 id="ttl">My Creative Year</h1><div class="sub" id="sub"></div></header>
+<main id="app"></main>
+<div id="print" class="ps"></div>
+<nav id="nav"></nav>
+<script>
+const CLEAN=1;
+const KEY='creativeYear.v1';
+const STAGES=['Planned','Supplies ready','Started','Halfway','Finishing','Done'];
+const KINDS={finish:'Finish-it',gift:'Gift',mine:'For me / home',maybe:'Maybe'};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const now=()=>Date.now();
+const h=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=(o)=>Object.assign({id:uid(),name:'New project',kind:'mine',craft:'Crochet',forWho:'',stage:0,next:'',patStatus:'',patSrc:'',hook:'',yarn:[],supplies:[],parts:[],notes:'',photo:'',paused:false,gifted:false,created:now(),touched:now(),finishedAt:null},o);
+function seed(){return{
+ projects:[],
+ stash:[],tools:[],fabric:[],
+ ideas:[{id:uid(),t:'A couple of Pokemon',c:'Crochet'},{id:uid(),t:'Throws or decorations',c:'Crochet'},{id:uid(),t:'Reusable shopping bags',c:'Crochet'},{id:uid(),t:'Coats (crochet or sew? decide later)',c:'Either'}],
+ sewing:[
+  {id:uid(),t:'Fix the sewing machine (all the pieces are ready)',d:false},
+  {id:uid(),t:'Thread it and wind a bobbin',d:false},
+  {id:uid(),t:'Sew straight lines on scrap fabric',d:false},
+  {id:uid(),t:'Curves and corners on scraps',d:false},
+  {id:uid(),t:'Try out the different stitches',d:false},
+  {id:uid(),t:'Sew a daughter-and-me practice thing',d:false}],
+ draw:[],
+ procreate:[{id:uid(),t:'Try a few different brushes',d:false},{id:uid(),t:'Play with layers',d:false},{id:uid(),t:'Undo and redo gestures',d:false},{id:uid(),t:'Colour picker and palettes',d:false},{id:uid(),t:'Eraser and smudge tools',d:false}],
+ year:new Date().getFullYear()
+}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S)S=seed();
+S.tools=S.tools||[];S.fabric=S.fabric||[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Storage is full. Please export a backup (Settings) and remove big photos.')}};
+let view='today',pid=null,tab='',stTab='yarn';
+const findItem=id=>S.stash.find(x=>x.id===id)||S.fabric.find(x=>x.id===id);
+const itemName=s=>{if(!s)return'(removed)';const isY=S.stash.includes(s);const base=[s.brand,s.name,s.color].filter(Boolean).join(' – ')||'(unnamed)';return base+(isY&&s.dye?' (lot '+s.dye+')':'')};
+const HOOKS=[['B-1',2.25],['C-2',2.75],['D-3',3.25],['E-4',3.5],['F-5',3.75],['G-6',4],['7',4.5],['H-8',5],['I-9',5.5],['J-10',6],['K-10.5',6.5],['L-11',8],['M/N-13',9],['N/P-15',10],['P/Q',15],['Q',16],['S',19]];
+const NEEDLES=[['0',2],['1',2.25],['2',2.75],['3',3.25],['4',3.5],['5',3.75],['6',4],['7',4.5],['8',5],['9',5.5],['10',6],['10.5',6.5],['11',8],['13',9],['15',10],['17',12.75],['19',15],['35',19],['50',25]];
+const usToMm=(type,us)=>{const k=String(us||'').trim().toUpperCase().replace(/^US\s*/,'').replace(/\s+/g,'');const L=type==='Knitting needle'?NEEDLES:HOOKS;let e=L.find(x=>x[0].toUpperCase()===k);if(!e&&type!=='Knitting needle'){const l=k.charAt(0);if(/^[A-Z]$/.test(k)||/^[A-Z]-/.test(k))e=L.find(x=>x[0].toUpperCase().startsWith(l+'-')||x[0].toUpperCase().startsWith(l+'/')||x[0].toUpperCase()===l)}return e?e[1]:null};
+const parseSize=t=>{t=String(t||'').trim();if(!t)return null;let m=t.match(/(\d+(?:\.\d+)?)\s*mm/i);if(m)return{mm:parseFloat(m[1]),type:null};
+ if(/^us\s*\d/i.test(t)){const v=usToMm('Knitting needle',t);return v?{mm:v,type:'Knitting needle',via:t}:null}
+ if(/^[A-Za-z](?:[-\/]\d+(?:\.\d+)?)?$/.test(t)||/^[A-Za-z]\s*-?\s*\d+/.test(t)){const v=usToMm('Crochet hook',t);return v?{mm:v,type:'Crochet hook',via:t}:null}
+ m=t.match(/^(\d+(?:\.\d+)?)$/);if(m)return{mm:parseFloat(m[1]),type:null};return null};
+const numMm=t=>{const r=parseSize(t);return r?r.mm:null};
+const hookCheck=t=>{const r=parseSize(t);if(!r)return t?'<div class="mut">Tip: use mm ("5mm"), a hook letter ("H-8") or "US 8" for needles, and I will check what you own.</div>':'';const hit=S.tools.filter(x=>Math.abs(parseFloat(x.mm)-r.mm)<0.01&&(!r.type||x.type===r.type));const lab=(r.via?h(r.via)+' = ':'')+r.mm+' mm';return hit.length?`<div style="color:#2f7a4f">✓ ${lab}: you have ${hit.map(x=>h(x.type.toLowerCase())+(x.length?' ('+h(x.length)+')':'')).join(', ')}</div>`:`<div style="color:#7a4a2a">✗ ${lab}: nothing like that in your hooks and needles yet</div>`};
+const prj=id=>S.projects.find(p=>p.id===id);
+const touch=p=>{p.touched=now()};
+const ago=t=>{const d=Math.floor((now()-t)/864e5);return d<1?'today':d===1?'yesterday':d<14?d+' days ago':d<60?Math.floor(d/7)+' weeks ago':Math.floor(d/30)+' months ago'};
+const pct=p=>Math.round(p.stage/5*100);
+const bar=n=>`<div class="bar"><i style="width:${n}%"></i></div>`;
+const weekKey=d=>{d=new Date(d);d.setHours(0,0,0,0);const w=(d.getDay()+6)%7;d.setDate(d.getDate()-w);return d.getTime()};
+const active=()=>S.projects.filter(p=>p.stage<5&&!p.paused&&p.kind!=='maybe');
+function confetti(){const e=['🧶','✨','🎉','💜','🧵','🦇','🌸'];for(let i=0;i<40;i++){const s=document.createElement('span');s.className='conf';s.textContent=e[i%e.length];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.8+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3600)}}
+
+const NAV=[['today','🏠','Today'],['projects','🧶','Projects'],['stash','🧺','Stash'],['sew','🧵','Sewing'],['draw','🎨','Drawing'],['shelf','🏆','Shelf']];
+function card(p){return `<div class="card click" data-a="open" data-id="${p.id}">
+ <div class="row"><b>${h(p.name)}</b><span class="sp"></span><span class="tag ${p.kind==='gift'?'w':''}">${KINDS[p.kind]}</span></div>
+ <div class="mut">${p.forWho?'for '+h(p.forWho)+' · ':''}${STAGES[p.stage]}${p.paused?' · resting':''} · touched ${ago(p.touched)}</div>
+ <div style="margin:6px 0">${bar(pct(p))}</div>
+ ${p.next?`<div>👉 ${h(p.next)}</div>`:''}</div>`}
+
+function vToday(){
+ const a=active(),wk=weekKey(now()),drew=S.draw.some(d=>weekKey(d.t)===wk);
+ const fin=S.projects.filter(p=>p.stage===5).length;
+ const msgs=['Anything you do today counts, including just looking at the yarn.','Rests are part of making. Welcome back.','No catching up needed. Pick one small thing.','You do not have to finish anything today.'];
+ return `<div class="big"><b>${msgs[new Date().getDate()%msgs.length]}</b>
+ <div class="row" style="margin-top:10px"><button class="b" data-a="pick">🎲 Pick one for me</button><button class="b alt" data-a="go" data-v="projects">See everything</button></div><div id="pickout"></div></div>
+ <div class="row"><div class="card sp"><div class="mut">Finished this year</div><b style="font-size:26px">${fin}</b> <span class="mut">of ${S.projects.filter(p=>p.kind!=='maybe').length}</span></div>
+ <div class="card sp click" data-a="go" data-v="draw"><div class="mut">Drawing this week</div><b>${drew?'🌿 You drew!':'Not yet (a scribble counts)'}</b></div></div>
+ <h2>Next tiny steps</h2>${a.length?a.sort((x,y)=>y.touched-x.touched).map(card).join(''):'<div class="card mut">Nothing active. Add a project or un-rest one.</div>'}`}
+
+function vProjects(){
+ const g=(t,l)=>l.length?`<h2>${t}</h2>`+l.map(card).join(''):'';
+ const L=S.projects.filter(p=>p.stage<5);
+ return `<div class="row" style="margin-top:12px"><button class="b" data-a="newp">+ New project</button><button class="b alt" data-a="printblank">🖨 Blank sheet</button></div>
+ ${g('In progress',L.filter(p=>p.stage>0&&!p.paused))}${g('Planned',L.filter(p=>p.stage===0&&!p.paused&&p.kind!=='maybe'))}${g('Resting (totally fine)',L.filter(p=>p.paused))}${g('Maybe someday',L.filter(p=>p.kind==='maybe'&&!p.paused&&p.stage===0))}
+ <h2>Ideas parking lot</h2><div class="mut">Park ideas here so they do not pull you off what you are making.</div>
+ <div class="card">${S.ideas.map(i=>`<div class="item"><span class="sp">${h(i.t)} <span class="mut">${h(i.c||'')}</span></span><button class="b sm alt" data-a="promote" data-id="${i.id}">Make project</button><button class="x" data-a="delidea" data-id="${i.id}">×</button></div>`).join('')||'<span class="mut">Empty</span>'}
+ <div class="row" style="margin-top:8px"><input id="newidea" placeholder="New idea"><button class="b sm" data-a="addidea">Add</button></div></div>`}
+
+function vProject(){
+ const p=prj(pid);if(!p)return'';
+ const I=(f,l,t='')=>`<label class="f">${l}</label><input data-f="p:${p.id}:${f}" value="${h(p[f])}" ${t}>`;
+ const used=p.yarn.map((y,i)=>{const s=findItem(y.sid);return `<div class="item"><span class="sp">${h(itemName(s))}</span><input style="width:110px" data-f="y:${p.id}:${i}:amt" value="${h(y.amt||'')}" placeholder="amount"><select style="width:130px" data-f="y:${p.id}:${i}:ok"><option value="">not checked</option><option value="y" ${y.ok==='y'?'selected':''}>enough</option><option value="n" ${y.ok==='n'?'selected':''}>need more</option></select><button class="x" data-a="rmyarn" data-i="${i}">×</button></div>`}).join('');
+ return `<button class="b alt sm" data-a="go" data-v="projects" style="margin-top:12px">← Back</button>
+ <div class="card">${I('name','Name')}
+ <div class="row"><div class="sp"><label class="f">Type</label><select data-f="p:${p.id}:kind" data-rr>${Object.entries(KINDS).map(([k,v])=>`<option value="${k}" ${p.kind===k?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="sp"><label class="f">Craft</label><select data-f="p:${p.id}:craft">${['Crochet','Sewing','Drawing','Other'].map(v=>`<option ${p.craft===v?'selected':''}>${v}</option>`).join('')}</select></div></div>
+ ${I('forWho','For who')}
+ <label class="f">Where it is at</label><div class="chips">${STAGES.map((s,i)=>`<span class="chip ${i===p.stage?'on':i<p.stage?'past':''}" data-a="stage" data-i="${i}">${s}</span>`).join('')}</div>
+ <div style="margin:10px 0">${bar(pct(p))}</div>
+ ${I('next','👉 Next tiny step')}</div>
+ <div class="card"><h3>Pattern</h3><div class="row"><div class="sp"><select data-f="p:${p.id}:patStatus"><option value="">–</option>${[['have','Have it'],['buy','Need to buy'],['mix','Mixing patterns'],['own','Making it up'],['none','No pattern needed']].map(([v,l])=>`<option value="${v}" ${p.patStatus===v?'selected':''}>${l}</option>`).join('')}</select></div></div>
+ ${I('patSrc','Where is it / link / name')}${I('hook','Hook or needle size (5mm, H-8, US 8)','data-rr')}${hookCheck(p.hook)}</div>
+ <div class="card"><h3>Yarn and fabric from my stash</h3>${used||'<div class="mut">Nothing picked yet.</div>'}
+ <div class="row" style="margin-top:8px"><select id="ysel" class="sp"><option value="">Add from stash…</option>${S.stash.length?'<optgroup label="Yarn">'+S.stash.map(s=>`<option value="${s.id}">${h(itemName(s))}</option>`).join('')+'</optgroup>':''}${S.fabric.length?'<optgroup label="Fabric">'+S.fabric.map(s=>`<option value="${s.id}">${h(itemName(s))}</option>`).join('')+'</optgroup>':''}</select><button class="b sm" data-a="addyarn">Add</button></div>
+ ${S.stash.length||S.fabric.length?'':'<div class="mut">Add yarn or fabric on the Stash tab first.</div>'}</div>
+ <div class="card"><h3>Supplies to get</h3>${p.supplies.map((s,i)=>`<div class="item"><input type="checkbox" data-f="s:${p.id}:${i}:got" ${s.got?'checked':''}><input class="sp ${s.got?'done-t':''}" data-f="s:${p.id}:${i}:t" value="${h(s.t)}"><button class="x" data-a="rmsup" data-i="${i}">×</button></div>`).join('')}
+ <div class="row" style="margin-top:8px"><input id="newsup" class="sp" placeholder="Pattern, eyes, stuffing, buttons…"><button class="b sm" data-a="addsup">Add</button></div></div>
+ <div class="card"><h3>Parts / steps (optional)</h3>${p.parts.map((s,i)=>`<div class="item"><input type="checkbox" data-f="t:${p.id}:${i}:d" ${s.d?'checked':''}><input class="sp ${s.d?'done-t':''}" data-f="t:${p.id}:${i}:t" value="${h(s.t)}"><button class="x" data-a="rmpart" data-i="${i}">×</button></div>`).join('')}
+ <div class="row" style="margin-top:8px"><input id="newpart" class="sp" placeholder="Head, body, sleeve 1…"><button class="b sm" data-a="addpart">Add</button></div></div>
+ <div class="card"><h3>Notes</h3><textarea data-f="p:${p.id}:notes">${h(p.notes)}</textarea>
+ ${p.photo?`<img class="ph" src="${p.photo}">`:''}<div class="row" style="margin-top:8px"><label class="b alt sm">📷 ${p.photo?'Change':'Add'} photo<input type="file" accept="image/*" hidden data-a="photo"></label></div></div>
+ <div class="row"><button class="b" data-a="print" data-id="${p.id}">🖨 Print project sheet</button>
+ <button class="b warm" data-a="pause">${p.paused?'▶ Pick it back up':'⏸ Let it rest'}</button>
+ ${p.kind==='gift'&&p.stage===5?`<button class="b alt" data-a="gifted">${p.gifted?'✓ Given!':'Mark as given'}</button>`:''}
+ <span class="sp"></span><button class="x" data-a="delp">🗑</button></div>`}
+
+function usedTags(id){const u=S.projects.filter(p=>p.yarn.some(y=>y.sid===id));return u.length?`<div style="margin-top:6px">${u.map(p=>`<span class="tag">${h(p.name)}</span>`).join('')}</div>`:''}
+function vStash(){
+ const T=[['yarn','🧶 Yarn'],['tools','🪝 Hooks & needles'],['fabric','🧵 Fabric']];
+ const hd=`<div class="chips" style="margin-top:12px">${T.map(([k,l])=>`<span class="chip ${stTab===k?'on':''}" data-a="sttab" data-v="${k}">${l}</span>`).join('')}</div>`;
+ const F=(pre,id,f,ph,v,cls='sp')=>`<input class="${cls}" data-f="${pre}:${id}:${f}" value="${h(v||'')}" placeholder="${ph}">`;
+ if(stTab==='yarn')return hd+`<div class="mut" style="margin:8px 0">Everything you already own. Link it to projects on each project page.</div>
+ ${S.stash.map(s=>`<div class="card"><div class="row">${F('st',s.id,'brand','Brand',s.brand)}${F('st',s.id,'name','Yarn name / line',s.name)}<button class="x" data-a="delstash" data-id="${s.id}">×</button></div>
+ <div class="row" style="margin-top:6px">${F('st',s.id,'color','Color',s.color)}${F('st',s.id,'dye','Dye lot',s.dye)}</div>
+ <div class="row" style="margin-top:6px">${F('st',s.id,'amount','How much (skeins / yards)',s.amount)}${F('st',s.id,'weight','Weight (e.g. worsted)',s.weight)}</div>
+ <input style="margin-top:6px" data-f="st:${s.id}:fibre" value="${h(s.fibre||'')}" placeholder="Fibre / notes (e.g. acrylic, soft)">${usedTags(s.id)}</div>`).join('')}
+ <div class="card"><div class="row"><input id="newstash" class="sp" placeholder="Add a yarn (name or brand)"><button class="b sm" data-a="addstash">Add</button></div></div>`;
+ if(stTab==='tools'){const L=[...S.tools].sort((a,b)=>a.type.localeCompare(b.type)||parseFloat(a.mm)-parseFloat(b.mm));
+  return hd+`<div class="card"><b>Do I have this size?</b><div class="mut">Type mm (5), a hook letter (H-8), or a US needle number (US 8).</div><div class="row" style="margin-top:6px"><input id="chk" class="sp" placeholder="5mm, H-8, or US 8"><button class="b sm" data-a="chksize">Check</button></div><div id="chkout" style="margin-top:6px"></div></div>
+  <details class="card"><summary><b>Size conversion chart</b></summary><div class="grid" style="margin-top:8px;grid-template-columns:1fr 1fr"><div><h3>Crochet hooks</h3>${HOOKS.map(x=>`<div class="item"><span class="sp">${x[0]}</span><b>${x[1]} mm</b></div>`).join('')}</div><div><h3>Knitting needles (US)</h3>${NEEDLES.map(x=>`<div class="item"><span class="sp">US ${x[0]}</span><b>${x[1]} mm</b></div>`).join('')}</div></div><div class="mut" style="margin-top:6px">Brands vary slightly, so go by the mm size when in doubt.</div></details>
+  ${L.map(t=>`<div class="card"><div class="row"><select data-f="tl:${t.id}:type" style="width:auto">${['Crochet hook','Knitting needle'].map(v=>`<option ${t.type===v?'selected':''}>${v}</option>`).join('')}</select>${F('tl',t.id,'mm','mm (e.g. 5)',t.mm,'')}<button class="x" data-a="deltool" data-id="${t.id}">×</button></div>
+  <div class="row" style="margin-top:6px">${F('tl',t.id,'us','US size / letter',t.us)}${F('tl',t.id,'length','Length (needles)',t.length)}</div>
+  <div class="row" style="margin-top:6px">${F('tl',t.id,'kind','Type (straight, circular, DPN, ergonomic, metal…)',t.kind)}${F('tl',t.id,'qty','How many / notes',t.qty)}</div></div>`).join('')||'<div class="card mut">No hooks or needles yet.</div>'}
+  <div class="card"><div class="row"><select id="newtype" style="width:auto"><option>Crochet hook</option><option>Knitting needle</option></select><input id="newmm" class="sp" placeholder="mm, or H-8 / US 8"><button class="b sm" data-a="addtool">Add</button></div><div class="mut">Enter either one and I will fill in the other.</div></div>`}
+ return hd+`<div class="mut" style="margin:8px 0">Fabric is sold by the yard, so the key details are how much, how wide, and what it is made of.</div>
+ ${S.fabric.map(f=>`<div class="card"><div class="row">${F('fb',f.id,'name','Fabric name / print',f.name)}<button class="x" data-a="delfabric" data-id="${f.id}">×</button></div>
+ <div class="row" style="margin-top:6px">${F('fb',f.id,'color','Color',f.color)}${F('fb',f.id,'fibre','Fibre (cotton, poly…)',f.fibre)}</div>
+ <div class="row" style="margin-top:6px">${F('fb',f.id,'yards','Yards on hand',f.yards)}${F('fb',f.id,'width','Width (inches)',f.width)}${F('fb',f.id,'weight','Weight (light, medium…)',f.weight)}</div>
+ <div class="row" style="margin-top:6px"><input type="checkbox" data-f="fb:${f.id}:pre" ${f.pre?'checked':''}> <span>Pre-washed</span><input class="sp" data-f="fb:${f.id}:notes" value="${h(f.notes||'')}" placeholder="Notes (stretch, directional print, where bought)"></div>${usedTags(f.id)}</div>`).join('')}
+ <div class="card"><div class="row"><input id="newfab" class="sp" placeholder="Add a fabric"><button class="b sm" data-a="addfabric">Add</button></div></div>`}
+
+function vSew(){const done=S.sewing.filter(s=>s.d).length;const sp=S.projects.filter(p=>p.craft==='Sewing');
+ return `<h2>Sewing</h2><div class="big"><b>Learning the machine is the project.</b><div class="mut">No patterns needed yet. Tick things off in any order, and add your own.</div><div style="margin-top:8px">${bar(S.sewing.length?done/S.sewing.length*100:0)}</div></div>
+ <div class="card">${S.sewing.map((s,i)=>`<div class="item"><input type="checkbox" data-f="sw:${s.id}:d" ${s.d?'checked':''}><input class="sp ${s.d?'done-t':''}" data-f="sw:${s.id}:t" value="${h(s.t)}"><button class="x" data-a="delsew" data-id="${s.id}">×</button></div>`).join('')}
+ <div class="row" style="margin-top:8px"><input id="newsew" class="sp" placeholder="Add a step or skill"><button class="b sm" data-a="addsew">Add</button></div></div>
+ ${sp.length?'<h2>Sewing projects</h2>'+sp.map(card).join(''):''}`}
+
+function vDraw(){const wk=weekKey(now());const weeks=[];for(let i=11;i>=0;i--)weeks.push(wk-i*7*864e5);
+ const total=new Set(S.draw.map(d=>weekKey(d.t))).size;
+ const prompts=['Draw your hand, any way it comes out.','Pick one colour and doodle with only that.','Draw the nearest object. Wobbly is welcome.','Scribble for two minutes with no plan.','Draw a bat. A silly one.','Draw something you crocheted or want to.','Fill a page with one brush and nothing else.','Trace your own hand, then decorate it.'];
+ return `<h2>Drawing</h2><div class="big"><b>There is no right way. Wobbly, messy and "wrong" all count.</b><div class="mut">One scribble this week is a win.</div>
+ <div class="row" style="margin-top:10px"><input id="dnote" class="sp" placeholder="What did you draw? (optional)"><button class="b" data-a="drew">🎨 I drew!</button></div></div>
+ <div class="card"><div class="mut">Last 12 weeks (green = you drew that week)</div><div class="dots" style="margin:8px 0">${weeks.map(w=>`<i class="${S.draw.some(d=>weekKey(d.t)===w)?'on':''} ${w===wk?'now':''}"></i>`).join('')}</div><b>${total}</b> <span class="mut">weeks with drawing so far</span></div>
+ <div class="card"><div class="row"><b class="sp" id="prompt">Need a nudge?</b><button class="b alt sm" data-a="prompt" data-p='${JSON.stringify(prompts)}'>Give me one</button></div></div>
+ <h2>Procreate things to poke at</h2><div class="card">${S.procreate.map(s=>`<div class="item"><input type="checkbox" data-f="pc:${s.id}:d" ${s.d?'checked':''}><input class="sp ${s.d?'done-t':''}" data-f="pc:${s.id}:t" value="${h(s.t)}"><button class="x" data-a="delpc" data-id="${s.id}">×</button></div>`).join('')}
+ <div class="row" style="margin-top:8px"><input id="newpc" class="sp" placeholder="Add a feature to try"><button class="b sm" data-a="addpc">Add</button></div></div>
+ ${S.draw.length?'<h2>Drawing log</h2><div class="card">'+[...S.draw].reverse().slice(0,15).map(d=>`<div class="item"><span class="sp">${new Date(d.t).toLocaleDateString()} ${h(d.n||'')}</span><button class="x" data-a="deldraw" data-id="${d.id}">×</button></div>`).join('')+'</div>':''}`}
+
+function vShelf(){const L=S.projects.filter(p=>p.stage===5).sort((a,b)=>b.finishedAt-a.finishedAt);
+ return `<h2>Finished shelf 🏆</h2>${L.length?`<div class="grid">${L.map(p=>`<div class="card click" data-a="open" data-id="${p.id}">${p.photo?`<img class="th" src="${p.photo}">`:'<div style="font-size:50px;text-align:center">🧶</div>'}<b>${h(p.name)}</b><div class="mut">${p.forWho?'for '+h(p.forWho)+'<br>':''}${p.finishedAt?new Date(p.finishedAt).toLocaleDateString():''}${p.kind==='gift'?(p.gifted?' · given 💜':' · ready to give'):''}</div></div>`).join('')}</div>`:'<div class="card mut">Your first finished piece will show up here with confetti.</div>'}
+ <h2>Settings</h2><div class="card"><div class="mut">Your data lives in this browser only. Back it up now and then.</div><div class="row" style="margin-top:8px"><button class="b alt sm" data-a="export">Export backup</button><label class="b alt sm">Import backup<input type="file" accept=".json" hidden data-a="import"></label></div></div>`}
+
+function render(){
+ document.getElementById('nav').innerHTML=NAV.map(([k,i,l])=>`<button class="${view===k||(view==='project'&&k==='projects')?'on':''}" data-a="go" data-v="${k}"><b>${i}</b>${l}</button>`).join('');
+ document.getElementById('sub').textContent='Progress, not pressure. Rest is allowed.';
+ const f={today:vToday,projects:vProjects,project:vProject,stash:vStash,sew:vSew,draw:vDraw,shelf:vShelf}[view];
+ document.getElementById('app').innerHTML=f();
+}
+
+function printSheet(p){
+ p=p||{name:'',kind:'',forWho:'',stage:-1,next:'',patSrc:'',hook:'',yarn:[],supplies:[],parts:[],notes:'',patStatus:''};
+ const ln=n=>Array(n).fill('<div class="ln"></div>').join('');
+ const yl=p.yarn.map(y=>{const s=findItem(y.sid);return s?`<div class="ln">${h(itemName(s))} ${y.amt?'· '+h(y.amt):''}</div>`:''}).join('');
+ const sl=p.supplies.map(s=>`<div><span class="bx"></span>${h(s.t)}</div>`).join('');
+ const pl=p.parts.map(s=>`<div><span class="bx"></span>${h(s.t)}</div>`).join('');
+ document.getElementById('print').innerHTML=`<div class="meta"><h1>${h(p.name)||'Project: ______________________'}</h1>
+ <div>For: ${h(p.forWho)||'______________'} &nbsp; Started: ________ &nbsp; Finished: ________</div></div>
+ <h4>Where I am at</h4><div class="st">${STAGES.map((s,i)=>`<span>${i<=p.stage&&p.stage>=0?'☑':'☐'} ${s}</span>`).join('')}</div>
+ <h4>👉 Next tiny step</h4>${p.next?`<div class="ln">${h(p.next)}</div>`:ln(2)}
+ <div class="cols"><div><h4>Pattern</h4><div>${{have:'Have it',buy:'Need to buy',mix:'Mixing patterns',own:'Making it up',none:'No pattern needed'}[p.patStatus]||''}</div>${p.patSrc?`<div>${h(p.patSrc)}</div>`:ln(2)}<h4>Hook / needle size</h4>${p.hook?`<div class="ln">${h(p.hook)}</div>`:ln(1)}</div>
+ <div><h4>Yarn / materials</h4>${yl}${ln(Math.max(2,4-p.yarn.length))}</div></div>
+ <div class="cols"><div><h4>Supplies</h4>${sl}${Array(Math.max(2,5-p.supplies.length)).fill('<div><span class="bx"></span>______________</div>').join('')}</div>
+ <div><h4>Parts / steps</h4>${pl}${Array(Math.max(2,6-p.parts.length)).fill('<div><span class="bx"></span>______________</div>').join('')}</div></div>
+ <h4>Row / round counter (circle as you go)</h4><div class="rc">${Array.from({length:48},(_,i)=>`<span>${i+1}</span>`).join('')}</div>
+ <h4>Notes (changes, gauge, sizing, what to remember)</h4>${p.notes?`<div>${h(p.notes)}</div>`:''}${ln(p.notes?4:8)}`;
+ setTimeout(()=>window.print(),50);
+}
+
+const OPS={
+ go:e=>{view=e.dataset.v;render();scrollTo(0,0)},
+ open:e=>{pid=e.dataset.id;view='project';render();scrollTo(0,0)},
+ newp:()=>{const p=P({});S.projects.push(p);save();pid=p.id;view='project';render()},
+ stage:e=>{const p=prj(pid),i=+e.dataset.i;const was=p.stage;p.stage=i;p.finishedAt=i===5?(p.finishedAt||now()):null;if(i===5&&was!==5)confetti();touch(p);save();render()},
+ pause:()=>{const p=prj(pid);p.paused=!p.paused;touch(p);save();render()},
+ gifted:()=>{const p=prj(pid);p.gifted=!p.gifted;if(p.gifted)confetti();save();render()},
+ delp:()=>{if(confirm('Delete this project? (Resting it is gentler.)')){S.projects=S.projects.filter(p=>p.id!==pid);save();view='projects';render()}},
+ addyarn:()=>{const v=document.getElementById('ysel').value;if(!v)return;const p=prj(pid);p.yarn.push({sid:v,amt:'',ok:''});touch(p);save();render()},
+ rmyarn:e=>{const p=prj(pid);p.yarn.splice(+e.dataset.i,1);save();render()},
+ addsup:()=>{const v=document.getElementById('newsup').value.trim();if(!v)return;prj(pid).supplies.push({t:v,got:false});save();render()},
+ rmsup:e=>{prj(pid).supplies.splice(+e.dataset.i,1);save();render()},
+ addpart:()=>{const v=document.getElementById('newpart').value.trim();if(!v)return;prj(pid).parts.push({t:v,d:false});save();render()},
+ rmpart:e=>{prj(pid).parts.splice(+e.dataset.i,1);save();render()},
+ print:e=>printSheet(prj(e.dataset.id)),printblank:()=>printSheet(null),
+ addidea:()=>{const v=document.getElementById('newidea').value.trim();if(!v)return;S.ideas.push({id:uid(),t:v,c:''});save();render()},
+ delidea:e=>{S.ideas=S.ideas.filter(i=>i.id!==e.dataset.id);save();render()},
+ promote:e=>{const i=S.ideas.find(x=>x.id===e.dataset.id);const p=P({name:i.t,kind:'maybe'});S.projects.push(p);S.ideas=S.ideas.filter(x=>x!==i);save();pid=p.id;view='project';render()},
+ addstash:()=>{const v=document.getElementById('newstash').value.trim();if(!v)return;S.stash.push({id:uid(),brand:'',name:v,color:'',dye:'',amount:'',weight:'',fibre:''});save();render()},
+ delstash:e=>{if(confirm('Remove this yarn?')){S.stash=S.stash.filter(s=>s.id!==e.dataset.id);S.projects.forEach(p=>p.yarn=p.yarn.filter(y=>y.sid!==e.dataset.id));save();render()}},
+ sttab:e=>{stTab=e.dataset.v;render()},
+ addtool:()=>{const type=document.getElementById('newtype').value;const v=document.getElementById('newmm').value.trim();if(!v)return;let mm='',us='';const r=parseSize(v);if(/mm/i.test(v)||/^\d+(\.\d+)?$/.test(v)){mm=String(parseFloat(v));const L=type==='Knitting needle'?NEEDLES:HOOKS;const e=L.find(x=>x[1]===parseFloat(v));us=e?e[0]:''}else{const m=usToMm(type,v);if(m){mm=String(m);us=v}else{alert('I could not read that size. Try mm like 5, or a letter like H-8.');return}}S.tools.push({id:uid(),type,mm,us,length:'',kind:'',qty:''});save();render()},
+ deltool:e=>{S.tools=S.tools.filter(t=>t.id!==e.dataset.id);save();render()},
+ addfabric:()=>{const v=document.getElementById('newfab').value.trim();if(!v)return;S.fabric.push({id:uid(),name:v,color:'',fibre:'',yards:'',width:'',weight:'',pre:false,notes:''});save();render()},
+ delfabric:e=>{if(confirm('Remove this fabric?')){S.fabric=S.fabric.filter(f=>f.id!==e.dataset.id);S.projects.forEach(p=>p.yarn=p.yarn.filter(y=>y.sid!==e.dataset.id));save();render()}},
+ chksize:()=>{const o=document.getElementById('chkout');const r=parseSize(document.getElementById('chk').value);if(!r){o.textContent='Try 5, 5mm, H-8 or US 8';return}const hit=S.tools.filter(t=>Math.abs(parseFloat(t.mm)-r.mm)<0.01&&(!r.type||t.type===r.type));const lab=(r.via?h(r.via)+' = ':'')+r.mm+' mm';o.innerHTML=hit.length?'<span style="color:#2f7a4f">✓ '+lab+': yes, '+hit.map(t=>h(t.type.toLowerCase())).join(', ')+'</span>':'<span style="color:#7a4a2a">✗ '+lab+': not yet. Add it to the shopping list!</span>'},
+ addsew:()=>{const v=document.getElementById('newsew').value.trim();if(!v)return;S.sewing.push({id:uid(),t:v,d:false});save();render()},
+ delsew:e=>{S.sewing=S.sewing.filter(s=>s.id!==e.dataset.id);save();render()},
+ addpc:()=>{const v=document.getElementById('newpc').value.trim();if(!v)return;S.procreate.push({id:uid(),t:v,d:false});save();render()},
+ delpc:e=>{S.procreate=S.procreate.filter(s=>s.id!==e.dataset.id);save();render()},
+ drew:()=>{S.draw.push({id:uid(),t:now(),n:document.getElementById('dnote').value.trim()});save();confetti();render()},
+ deldraw:e=>{S.draw=S.draw.filter(d=>d.id!==e.dataset.id);save();render()},
+ prompt:e=>{const a=JSON.parse(e.dataset.p);document.getElementById('prompt').textContent=a[Math.floor(Math.random()*a.length)]},
+ pick:()=>{const a=active();if(!a.length){document.getElementById('pickout').innerHTML='<p>Nothing active. Add or un-rest a project!</p>';return}
+  const w=[];a.forEach(p=>{for(let i=0;i<(p.stage>0?3:1);i++)w.push(p)});const p=w[Math.floor(Math.random()*w.length)];
+  document.getElementById('pickout').innerHTML=`<div class="card click" data-a="open" data-id="${p.id}" style="margin-top:10px"><b>✨ ${h(p.name)}</b><div>${p.next?'👉 '+h(p.next):''}</div></div>`},
+ export:()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='creative-year-backup.json';a.click()}
+};
+function readImg(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const m=600,k=Math.min(1,m/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.7))};im.src=r.result};r.readAsDataURL(file)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.tagName==='INPUT')return;const f=OPS[t.dataset.a];if(f){if(t.tagName==='LABEL')return;f(t)}});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset.a==='photo'){readImg(t.files[0],d=>{const p=prj(pid);p.photo=d;touch(p);save();render()});return}
+ if(t.dataset.a==='import'){const r=new FileReader();r.onload=()=>{try{S=JSON.parse(r.result);save();render()}catch(x){alert('That file did not work.')}};r.readAsText(t.files[0]);return}
+ const f=t.dataset.f;if(!f)return;const v=t.type==='checkbox'?t.checked:t.value;const a=f.split(':');
+ if(a[0]==='p'){const p=prj(a[1]);p[a[2]]=v;touch(p)}
+ else if(a[0]==='y'){const p=prj(a[1]);p.yarn[+a[2]][a[3]]=v;touch(p)}
+ else if(a[0]==='s'){const p=prj(a[1]);p.supplies[+a[2]][a[3]]=v;touch(p)}
+ else if(a[0]==='t'){const p=prj(a[1]);p.parts[+a[2]][a[3]]=v;touch(p)}
+ else if(a[0]==='st'){S.stash.find(s=>s.id===a[1])[a[2]]=v}
+ else if(a[0]==='tl'){const t=S.tools.find(s=>s.id===a[1]);t[a[2]]=v;if(a[2]==='us'&&!t.mm){const m=usToMm(t.type,v);if(m){t.mm=String(m);save();render();return}}}
+ else if(a[0]==='fb'){S.fabric.find(s=>s.id===a[1])[a[2]]=v}
+ else if(a[0]==='sw'){S.sewing.find(s=>s.id===a[1])[a[2]]=v}
+ else if(a[0]==='pc'){S.procreate.find(s=>s.id===a[1])[a[2]]=v}
+ save();if(t.type==='checkbox'||t.hasAttribute('data-rr'))render();
+});
+render();
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
